@@ -22,7 +22,7 @@ in the local project directory.
 
 **1. Install required packages** (Ubuntu/Debian example):
 ```bash
-sudo apt install build-essential lv2-dev just
+sudo apt install build-essential lv2-dev just pkg-config
 ```
 
 **2. Fetch dependencies:**
