@@ -77,10 +77,15 @@ build-wasm: deps mkdirs
     #!/usr/bin/env bash
     set -euo pipefail
 
+    if [[ "{{os()}}" == "linux" && ! -f {{build_dir}}/lv2.h ]]; then
+      cp -r /usr/include/lv2 {{build_dir}}/
+      cp /usr/include/lv2.h {{build_dir}}/
+    fi
+
     "{{WASI_CLANG}}" -O2 -Wall -Wextra --target=wasm32-wasip1 \
       -mexec-model=reactor \
       -Wl,--export-table \
-      {{ if os() == "linux" { "-I /usr/include" } else { "" } }} \
+      {{ if os() == "linux" { "-I " + build_dir } else { "" } }} \
       {{lv2_flags}} \
       -I include/lv2_wasm32 \
       {{plugin_dir}}/plugin.c \
